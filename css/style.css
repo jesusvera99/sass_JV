@@ -1,0 +1,192 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #333333;
+  background-color: #f4f0fa;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  color: #35383f;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+.site-header {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-bottom: 2px solid rgb(210.3902439024, 191.1097560976, 225.8902439024);
+  text-align: center;
+}
+.site-header h1 {
+  color: #8956b2;
+  margin-bottom: 0.75rem;
+}
+.site-header .nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+.site-header .nav a {
+  color: #35383f;
+  text-decoration: none;
+  font-weight: bold;
+}
+.site-header .nav a:hover {
+  color: #8956b2;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+.hero h2 {
+  font-size: 2.5rem;
+}
+.hero p {
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+}
+
+.card-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.card-section .card {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card-section .card h3 {
+  color: #8956b2;
+}
+.card-section .card p {
+  margin-bottom: 0;
+}
+
+.page-intro {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.page-intro p {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.content-box {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.content-box h3 {
+  margin-top: 1.5rem;
+}
+.content-box h3:first-child {
+  margin-top: 0;
+}
+.content-box p {
+  margin-bottom: 1.5rem;
+}
+.content-box p:last-child {
+  margin-bottom: 0;
+}
+
+.form-section {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.form-section .contact-form {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.form-section .contact-form label {
+  font-weight: bold;
+  color: #35383f;
+}
+.form-section .contact-form input,
+.form-section .contact-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+}
+.form-section .contact-form input:focus,
+.form-section .contact-form textarea:focus {
+  outline: none;
+  border-color: #8956b2;
+}
+.form-section .contact-form button {
+  margin-top: 0.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #8956b2;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+.btn:hover {
+  background-color: rgb(110.8292682927, 66.6707317073, 146.3292682927);
+}
+
+.site-footer {
+  text-align: center;
+  background-color: #35383f;
+  color: #ffffff;
+  padding: 1.5rem;
+  margin-top: auto;
+}
+.site-footer p {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .card-section {
+    grid-template-columns: 1fr;
+  }
+  .site-header .nav {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .hero h2 {
+    font-size: 2rem;
+  }
+}/*# sourceMappingURL=style.css.map */

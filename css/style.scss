@@ -1,0 +1,283 @@
+//Variables
+
+$primary-color: #8956b2;
+$secondary-color: #35383f;
+$accent-color: #f4f0fa;
+$text-color: #333333;
+$light-color: #ffffff;
+
+$main-font: Arial, sans-serif;
+
+$spacing-small: 0.75rem;
+$spacing-medium: 1.5rem;
+$spacing-large: 3rem;
+
+$border-radius: 12px;
+$max-width: 1000px;
+
+//Mixins
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-style {
+  display: inline-block;
+  padding: $spacing-small $spacing-medium;
+  background-color: $primary-color;
+  color: $light-color;
+  text-decoration: none;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+  }
+}
+
+@mixin card-style {
+  background-color: $light-color;
+  padding: $spacing-medium;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+//CSS Styling
+
+//General
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// body {
+//   font-family: $main-font;
+//   color: $text-color;
+// }
+
+// main {
+//   max-width: $max-width;
+//   margin: 0 auto;
+//   padding: $spacing-large $spacing-medium;
+// }
+
+body {
+  font-family: $main-font;
+  color: $text-color;
+  background-color: $accent-color;
+  line-height: 1.6;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  max-width: $max-width;
+  width: 100%;
+  margin: 0 auto;
+  padding: $spacing-large $spacing-medium;
+
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  color: $secondary-color;
+  margin-bottom: $spacing-small;
+}
+
+p {
+  margin-bottom: $spacing-medium;
+}
+
+// Navigation
+
+.site-header {
+  background-color: $light-color;
+  padding: $spacing-medium;
+  border-bottom: 2px solid lighten($primary-color, 30%);
+  text-align: center;
+
+  h1 {
+    color: $primary-color;
+    margin-bottom: $spacing-small;
+  }
+
+  .nav {
+    @include flex-center;
+    gap: $spacing-medium;
+
+    a {
+      color: $secondary-color;
+      text-decoration: none;
+      font-weight: bold;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+//Home Page
+
+.hero {
+  text-align: center;
+  padding: $spacing-large $spacing-medium;
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  p {
+    max-width: 650px;
+    margin: 0 auto $spacing-medium;
+  }
+}
+
+.card-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-medium;
+  margin-top: $spacing-large;
+
+  .card {
+    @include card-style;
+
+    h3 {
+      color: $primary-color;
+    }
+    p {
+      margin-bottom: 0;
+    }
+  }
+}
+
+//About Page
+
+.page-intro {
+  text-align: center;
+  margin-bottom: $spacing-large;
+
+  p {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+.content-box {
+  @include card-style;
+
+  h3 {
+    margin-top: $spacing-medium;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    margin-bottom: $spacing-medium;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+//Contact Page
+
+.form-section {
+  max-width: 600px;
+  margin: 0 auto;
+
+  .contact-form {
+    @include card-style;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-small;
+
+    label {
+      font-weight: bold;
+      color: $secondary-color;
+    }
+
+    input,
+    textarea {
+      padding: $spacing-small;
+      border: 1px solid #cccccc;
+      border-radius: $border-radius;
+      font-family: $main-font;
+      font-size: 1rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+
+    button {
+      margin-top: $spacing-small;
+    }
+  }
+}
+
+.btn {
+  @include button-style;
+}
+
+//Footer Style
+
+// .site-footer {
+//   text-align: center;
+//   background-color: $secondary-color;
+//   color: $light-color;
+//   padding: $spacing-medium;
+//   margin-top: $spacing-large;
+
+//   p {
+//     margin-bottom: 0;
+//   }
+// }
+
+.site-footer {
+  text-align: center;
+  background-color: $secondary-color;
+  color: $light-color;
+  padding: $spacing-medium;
+  margin-top: auto;
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+//Responsive Styling
+@media screen and (max-width: 768px) {
+  .card-section {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    .nav {
+      flex-direction: column;
+      gap: $spacing-small;
+    }
+  }
+
+  .hero {
+    h2 {
+      font-size: 2rem;
+    }
+  }
+}
